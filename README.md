@@ -348,6 +348,4 @@ Data Science · Machine Learning · Predictive Analytics
 
 [GitHub Profile](https://github.com/arkatvijay0)
 
-## Disclaimer
 
-This project is developed for educational and analytical purposes. Predictions represent statistical estimates of medical charges and must not be interpreted as official insurance premiums, quotations or medical advice. External validation is necessary before real-world adoption.
