@@ -12,9 +12,9 @@ An end-to-end data science project for estimating medical insurance charges usin
 
 ## Live Application
 
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://medicalinsurancecostprediction-gwnrqvwrik4dwxdnxt9fwd.streamlit.app/)
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://medcost-predict.streamlit.app/)
 
-[Launch Medical Insurance Cost Predictor](https://medicalinsurancecostprediction-gwnrqvwrik4dwxdnxt9fwd.streamlit.app/)
+[Launch Medical Insurance Cost Predictor](https://medcost-predict.streamlit.app/)
 
 The dashboard has been deployed on Streamlit Community Cloud. Access may depend on application sharing settings.
 
@@ -234,7 +234,7 @@ The dashboard is designed to provide:
 
 The upgraded application passed a local Streamlit AppTest with no execution errors, and cloud startup was subsequently confirmed. Individual cloud interactions should be checked before relying on them.
 
-[Open the deployed dashboard](https://medicalinsurancecostprediction-gwnrqvwrik4dwxdnxt9fwd.streamlit.app/)
+[Open the deployed dashboard](https://medcost-predict.streamlit.app/)
 
 ## Technologies Used
 
