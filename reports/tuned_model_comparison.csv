@@ -1,0 +1,4 @@
+Model,MAE,RMSE,R2,MAE Std,Best Parameters,MAE Improvement (%)
+Tuned Ridge Regression - Engineered,2606.3275681438113,4623.158960383705,0.8495180179284159,372.99806440595546,{'model__alpha': 1},69.06073409691031
+Tuned Lasso Regression - Engineered,2600.893943198772,4612.53908506991,0.850073901416174,380.0124008106158,{'model__alpha': 25},69.125235723278
+Tuned Gradient Boosting - Baseline,2734.244058116294,4693.964715352771,0.845640583429548,396.7049614252942,"{'model__learning_rate': 0.05, 'model__max_depth': 3, 'model__n_estimators': 100}",67.54225946424273

@@ -1,0 +1,47 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Credentials and secrets
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Development settings
+.vscode/
+.idea/
+
+# System files
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Temporary files
+*.tmp
+*.log
+~$*
+
+# Backup files
+app_backup.py
+app_old.py
+*.bak
+
+# Dataset - pending redistribution permission
+data/raw/
+data/processed/
+
+# Reports containing individual records
+reports/prediction_results.csv
+reports/Insurance_Project_Results.xlsx
+
+# Exclude local datasets
+/data/
