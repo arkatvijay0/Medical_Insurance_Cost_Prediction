@@ -6,7 +6,8 @@ textColor = "#142F46"
 font = "sans serif"
 
 [server]
-headless = true
+headless = false
+enableWebsocketCompression = false
 
 [browser]
 gatherUsageStats = false

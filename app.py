@@ -164,14 +164,14 @@ with predict_tab:
                 sex = st.selectbox('Sex (dataset category)', categories['sex'], index=categories['sex'].index(defaults['sex']), format_func=str.title)
                 smoker = st.selectbox('Smoking status', categories['smoker'], index=categories['smoker'].index(defaults['smoker']), format_func=str.title)
                 region = st.selectbox('Region', categories['region'], index=categories['region'].index(defaults['region']), format_func=str.title)
-            submitted = st.form_submit_button('Generate cost estimate', type='primary', use_container_width=True)
+            submitted = st.form_submit_button('Generate cost estimate', type='primary', width="stretch")
         if submitted:
             st.session_state['insurance_profile'] = dict(age=age, bmi=bmi, children=children, sex=sex, smoker=smoker, region=region)
         profile = st.session_state.get('insurance_profile', defaults)
         customer = pd.DataFrame([profile], columns=['age','sex','bmi','children','smoker','region'])
         st.caption('No customer profile is written to disk by this application.')
         with st.expander('Inspect engineered model inputs'):
-            st.dataframe(prepare_features(customer), hide_index=True, use_container_width=True)
+            st.dataframe(prepare_features(customer), hide_index=True, width="stretch")
     try:
         prediction = float(predict_profiles(model, customer)[0])
         scenario = pd.concat([customer.assign(smoker='no'), customer.assign(smoker='yes')], ignore_index=True)
@@ -191,7 +191,7 @@ with predict_tab:
         st.caption(f"Profile: age {profile['age']} · BMI {profile['bmi']:.2f} · {profile['sex']} · smoker: {profile['smoker']} · {profile['children']} children · {profile['region']}")
         st.markdown('**Smoking status scenario comparison**')
         bars = pd.DataFrame({'Profile':['Non-smoker','Smoker'], 'Estimate':estimates})
-        st.altair_chart(chart_bar(bars,'Profile','Estimate',height=100), use_container_width=True)
+        st.altair_chart(chart_bar(bars,'Profile','Estimate',height=100), width="stretch")
         a,b = st.columns(2)
         a.metric('Non-smoker estimate', f'${estimates[0]:,.2f}')
         b.metric('Smoker estimate', f'${estimates[1]:,.2f}')
@@ -199,7 +199,7 @@ with predict_tab:
         if (estimates < 0).any(): st.warning('A scenario produced a negative estimate; that scenario is not a valid cost estimate.')
         output = customer.assign(estimated_medical_charges=round(prediction,2))
         if prediction >= 0:
-            st.download_button('Download estimate (CSV)', output.to_csv(index=False), 'insurance_estimate.csv', 'text/csv', use_container_width=True)
+            st.download_button('Download estimate (CSV)', output.to_csv(index=False), 'insurance_estimate.csv', 'text/csv', width="stretch")
 
     st.divider()
     l, r = st.columns(2, gap='large')
@@ -218,7 +218,7 @@ with predict_tab:
         if lo <= 30 <= hi:
             rule = alt.Chart(pd.DataFrame({'BMI':[30]})).mark_rule(strokeDash=[5,4],color=MUTED).encode(x='BMI:Q')
             line = line + rule
-        st.altair_chart(line.properties(height=290), use_container_width=True)
+        st.altair_chart(line.properties(height=290), width="stretch")
         st.caption('Dashed line (when in range): engineered BMI threshold of 30. A jump is a property of this model, not a clinical risk boundary.')
         if (trend['Estimate'] < 0).any(): st.warning('Some sensitivity scenarios are negative and should not be used as cost estimates.')
     with r:
@@ -231,7 +231,7 @@ with predict_tab:
                 raise ValueError('Contribution total does not match the model prediction.')
             ordered = components.sort_values('Contribution',ascending=False)
             graph = alt.Chart(ordered).mark_bar(cornerRadiusEnd=3).encode(y=alt.Y('Component:N',sort='-x',title=None),x=alt.X('Contribution:Q',title='Contribution (USD)',axis=alt.Axis(format='$,.0f')),color=alt.condition(alt.datum.Contribution>=0,alt.value(TEAL),alt.value('#c77840')),tooltip=['Component:N',alt.Tooltip('Contribution:Q',format='$,.2f')])
-            st.altair_chart(graph.properties(height=245),use_container_width=True)
+            st.altair_chart(graph.properties(height=245),width="stretch")
             st.markdown(f'**Intercept:** ${intercept:,.2f} &nbsp; + &nbsp; **Net contributions:** ${components["Contribution"].sum():,.2f}')
             st.caption('The intercept is the model’s transformed-input baseline, not a typical customer. Contributions are additive terms, not causal effects or SHAP values.')
         except (AttributeError, ValueError, TypeError) as exc:
@@ -249,11 +249,11 @@ with performance_tab:
             shown[c] = [f'${v:,.2f}' if m!='R²' else f'{v:.4f}' for m,v in zip(shown['Metric'],shown[c])]
         a,b = st.columns([1,1.2],gap='large')
         with a:
-            st.dataframe(shown,hide_index=True,use_container_width=True)
+            st.dataframe(shown,hide_index=True,width="stretch")
             st.metric('MAE reduction vs. dummy',f'{(1-TEST_MAE/DUMMY_MAE)*100:.2f}%')
         with b:
             st.markdown('**Holdout benchmark · MAE**')
-            st.altair_chart(chart_bar(pd.DataFrame({'Model':['Dummy Regressor','Tuned Lasso'],'MAE':[DUMMY_MAE,TEST_MAE]}),'Model','MAE',height=125),use_container_width=True)
+            st.altair_chart(chart_bar(pd.DataFrame({'Model':['Dummy Regressor','Tuned Lasso'],'MAE':[DUMMY_MAE,TEST_MAE]}),'Model','MAE',height=125),width="stretch")
         st.divider()
         a,b = st.columns([1.55,1],gap='large')
         with a:
@@ -261,13 +261,13 @@ with performance_tab:
             n = st.selectbox('Configurations to display',[6,10,19],index=0)
             ranks = pd.DataFrame(LEADERBOARD,columns=['Model','MAE','R²']).head(n)
             ranking = alt.Chart(ranks).mark_bar(cornerRadiusEnd=3).encode(y=alt.Y('Model:N',sort='x',title=None,axis=alt.Axis(labelLimit=260)), x=alt.X('MAE:Q',title='Cross-validation MAE (USD)',axis=alt.Axis(format='$,.0f')),color=alt.condition(alt.datum.Model=='Tuned Lasso · Engineered',alt.value(TEAL),alt.value('#a1b6c8')),tooltip=['Model:N',alt.Tooltip('MAE:Q',format='$,.2f'),alt.Tooltip('R²:Q',format='.4f')])
-            st.altair_chart(ranking.properties(height=max(230,n*29)),use_container_width=True)
+            st.altair_chart(ranking.properties(height=max(230,n*29)),width="stretch")
             st.caption('16 initial configurations and three tuned configurations. Smaller MAE is better.')
         with b:
             st.subheader('Subgroup error')
             subgroup = pd.DataFrame({'Smoking status':['Non-smoker','Smoker'],'Customers':[213,55],'MAE':[2120.61,1519.45],'Mean residual':[-782.44,-59.46]})
-            st.altair_chart(chart_bar(subgroup,'Smoking status','MAE',height=115),use_container_width=True)
-            st.dataframe(subgroup,hide_index=True,use_container_width=True)
+            st.altair_chart(chart_bar(subgroup,'Smoking status','MAE',height=115),width="stretch")
+            st.dataframe(subgroup,hide_index=True,width="stretch")
             st.caption('Residual = actual minus predicted. Negative mean residual indicates average overprediction. Unequal group sizes limit comparisons.')
         plots = [('actual_vs_predicted.png','Actual vs. predicted'),('residual_distribution.png','Residual distribution')]
         available = [(ROOT/'visualizations'/f,title) for f,title in plots if (ROOT/'visualizations'/f).is_file()]
@@ -278,7 +278,7 @@ with performance_tab:
             for col,(path,title) in zip(cols,available):
                 with col:
                     st.markdown(f'**{title}**')
-                    st.image(str(path),use_container_width=True)
+                    st.image(str(path),width="stretch")
         st.info('R² is a regression metric, not classification accuracy. Initial exploratory analysis used the full dataset before splitting, which may make evaluation optimistic.')
 
 with insights_tab:
@@ -292,12 +292,12 @@ with insights_tab:
         with a:
             st.markdown('**Mean observed charges by smoking status**')
             groups = pd.DataFrame({'Group':['Non-smoker','Smoker'],'Mean charges':[8440.66,32050.23]})
-            st.altair_chart(chart_bar(groups,'Group','Mean charges',height=125),use_container_width=True)
+            st.altair_chart(chart_bar(groups,'Group','Mean charges',height=125),width="stretch")
             st.caption('Cleaned dataset: 1,063 non-smokers and 274 smokers. Observed association, not causation.')
         with b:
             st.markdown('**BMI correlation with observed charges**')
             corrs = pd.DataFrame({'Group':['All records','Smokers','Non-smokers'],'Pearson r':[0.1984,0.8065,0.0841]})
-            st.altair_chart(chart_bar(corrs,'Group','Pearson r',height=125,money=False),use_container_width=True)
+            st.altair_chart(chart_bar(corrs,'Group','Pearson r',height=125,money=False),width="stretch")
             st.caption('Pearson correlation describes linear association, not individual clinical risk.')
     st.markdown('### Inference workflow')
     flow = st.columns(4)
